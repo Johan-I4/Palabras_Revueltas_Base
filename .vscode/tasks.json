@@ -1,0 +1,20 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Compilar Palabras Revueltas",
+            "type": "shell",
+            "command": "g++",
+            "args": [
+                "-std=c++17", "-Wall", "-g",
+                "src/main.cpp", "src/Juego.cpp", "src/Jugador.cpp",
+                "src/Tablero.cpp", "src/Celda.cpp", "src/Palabra.cpp",
+                "src/Catalogo.cpp",
+                "-o", "bin/Palabras_Revueltas.exe"
+            ],
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": ["$gcc"]
+        }
+    ]
+}
