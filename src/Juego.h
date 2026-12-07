@@ -8,7 +8,7 @@
 
 class Juego {
 private:
-    static const int PALABRAS_POR_PARTIDA = 10; // El subrayado en UML indica atributo static (constante por estar en mayúsculas)
+    static const int PALABRAS_POR_PARTIDA = 5; // El subrayado en UML indica atributo static (constante por estar en mayúsculas)
     Jugador jugador;
     Tablero tablero;
     Catalogo catalogo;
