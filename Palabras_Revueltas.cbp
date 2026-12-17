@@ -46,5 +46,7 @@
 		<Unit filename="src/Tablero.cpp" />
 		<Unit filename="src/Tablero.h" />
 		<Unit filename="src/main.cpp" />
+		<Unit filename="src/Mapadeusuario.cpp" />
+		<Unit filename="src/Mapadeusuario.h" />
 	</Project>
 </CodeBlocks_project_file>
