@@ -9,7 +9,7 @@
                 "-std=c++17", "-Wall", "-g",
                 "src/main.cpp", "src/Juego.cpp", "src/Jugador.cpp",
                 "src/Tablero.cpp", "src/Celda.cpp", "src/Palabra.cpp",
-                "src/Catalogo.cpp",
+                "src/Catalogo.cpp", "src/Mapadeusuario.cpp",
                 "-o", "bin/Palabras_Revueltas.exe"
             ],
             "options": { "cwd": "${workspaceFolder}" },
