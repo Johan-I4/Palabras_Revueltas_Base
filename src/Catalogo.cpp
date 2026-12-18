@@ -42,7 +42,7 @@ void Catalogo::cargarPalabrasIniciales()
     vector<string> listaBase =
     {
         "Arbol", "Camion", "Murcielago", "Computadora", "Programacion", "Elefante", "Teclado", "Lampara", "Musica", "Ventana",
-        "Telefono", "Escuela", "Biblioteca", "Oceano", "¡rbol", "CamiÛn", "L·mpara", "M˙sica", "TelÈfono"
+        "Telefono", "Escuela", "Biblioteca", "Oceano", "√Årbol", "Cami√≥n", "L√°mpara", "M√∫sica", "Tel√©fono"
     };
     for (const string & texto: listaBase)
     {

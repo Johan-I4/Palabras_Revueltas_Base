@@ -61,7 +61,7 @@ vector<string> Palabra::separarLetras(string texto) {
 }
 
 bool Palabra::contieneAcentos() {
-    vector<string> acentos = {"·", "È", "Ì", "Û", "˙", "¡", "…", "Õ", "”", "⁄", "¸", "‹"};
+    vector<string> acentos = {"√°", "√©", "√≠", "√≥", "√∫", "√Å", "√â", "√ç", "√ì", "√ö", "√º", "√ú"};
     for (size_t i = 0; i < acentos.size(); i++) {
         if (this->textoOriginal.find(acentos[i]) != string::npos) {
             return true;
@@ -91,11 +91,11 @@ void Palabra::generarEjercicio(TipoEjercicio tipo) {
 
         case TipoEjercicio::SIN_ACENTOS: {
             for (size_t i = 0; i < letras.size(); i++) {
-                if (letras[i] == "·" || letras[i] == "¡") letras[i] = "a";
-                else if (letras[i] == "È" || letras[i] == "…") letras[i] = "e";
-                else if (letras[i] == "Ì" || letras[i] == "Õ") letras[i] = "i";
-                else if (letras[i] == "Û" || letras[i] == "”") letras[i] = "o";
-                else if (letras[i] == "˙" || letras[i] == "⁄" || letras[i] == "¸" || letras[i] == "‹") letras[i] = "u";
+                if (letras[i] == "√°" || letras[i] == "√Å") letras[i] = "a";
+                else if (letras[i] == "√©" || letras[i] == "√â") letras[i] = "e";
+                else if (letras[i] == "√≠" || letras[i] == "√ç") letras[i] = "i";
+                else if (letras[i] == "√≥" || letras[i] == "√ì") letras[i] = "o";
+                else if (letras[i] == "√∫" || letras[i] == "√ö" || letras[i] == "√º" || letras[i] == "√ú") letras[i] = "u";
 
                 this->textoRevuelto += letras[i];
             }

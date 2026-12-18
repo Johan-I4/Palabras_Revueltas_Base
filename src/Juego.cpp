@@ -70,7 +70,7 @@ void Juego::iniciarPartida() {
     tablero.reiniciar();
     catalogo.reiniciar();
 
-    cout << "\n¡Bienvenido, " << jugador.getNombreUsuario() << "! Comienza la partida." << endl;
+    cout << "\nÂ¡Bienvenido, " << jugador.getNombreUsuario() << "! Comienza la partida." << endl;
 
     while (!verificarFinPartida()) {
         Palabra palabraActual = catalogo.obtenerSiguientePalabra();
@@ -99,7 +99,7 @@ bool Juego::comprobarRespuesta(Palabra palabra, string respuesta) {
 
 void Juego::registrarResultado(bool acierto) {
     if (acierto) {
-        cout << "¡Correcto!" << endl;
+        cout << "Â¡Correcto!" << endl;
         jugador.registrarAcierto();
     } else {
         cout << "Incorrecto." << endl;
