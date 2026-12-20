@@ -5,6 +5,7 @@ using namespace std;
 
 Juego::Juego() {
     catalogo.cargarPalabrasIniciales();
+     registroUsuarios.leerarchivo();
 }
 
 Juego::~Juego() {}
@@ -55,22 +56,32 @@ int Juego::mostrarMenu() {
     return opcion;
 }
 
+
 void Juego::solicitarNombre() {
     string nombre;
+    bool nombreValido = false;
+
     do {
+        cout << "\nIngresa tu nombre de usuario: ";
         nombre = jugador.escribirNombre();
-        if (!jugador.setNombreUsuario(nombre)) {
-            cout << "Nombre no valido. Por favor intenta de nuevo." << endl;
+
+        if (jugador.setNombreUsuario(nombre)) {
+            nombreValido = true;
+            cout << "Usuario registrado correctamente." << endl;
+        } else {
+            cout << "Nombre no valido. Intenta nuevamente." << endl;
         }
-    } while (jugador.getNombreUsuario().empty());
+
+    } while (!nombreValido);
 }
+
 
 void Juego::iniciarPartida() {
     jugador.reiniciarPartida();
     tablero.reiniciar();
     catalogo.reiniciar();
 
-    cout << "\n¡Bienvenido, " << jugador.getNombreUsuario() << "! Comienza la partida." << endl;
+    cout << "\nÂ¡Bienvenido, " << jugador.getNombreUsuario() << "! Comienza la partida." << endl;
 
     while (!verificarFinPartida()) {
         Palabra palabraActual = catalogo.obtenerSiguientePalabra();
@@ -99,7 +110,7 @@ bool Juego::comprobarRespuesta(Palabra palabra, string respuesta) {
 
 void Juego::registrarResultado(bool acierto) {
     if (acierto) {
-        cout << "¡Correcto!" << endl;
+        cout << "Â¡Correcto!" << endl;
         jugador.registrarAcierto();
     } else {
         cout << "Incorrecto." << endl;
@@ -117,7 +128,19 @@ bool Juego::verificarFinPartida() {
 
 void Juego::mostrarMarcadorFinal() {
     cout << "\n=== FIN DE LA PARTIDA ===" << endl;
+
     cout << "Jugador: " << jugador.getNombreUsuario() << endl;
-    cout << "Puntuacion final: " << jugador.getPalabrasAcertadas()
+
+    cout << "Puntuacion final: "
+         << jugador.getPalabrasAcertadas()
          << " de " << PALABRAS_POR_PARTIDA << endl;
+
+    // Registrar el usuario y actualizar sus puntos
+    registroUsuarios.agregarusuario(jugador);
+
+    // Guardar los resultados
+    registroUsuarios.guardapartida();
+
+    // Mostrar el tablero de puntuaciones
+    registroUsuarios.mostrartablero();
 }
