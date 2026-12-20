@@ -5,6 +5,8 @@
 #include "Tablero.h"
 #include "Catalogo.h"
 #include "Palabra.h"
+#include "Mapadeusuario.h"
+
 
 class Juego {
 private:
@@ -12,6 +14,8 @@ private:
     Jugador jugador;
     Tablero tablero;
     Catalogo catalogo;
+    Mapadeusuario registroUsuarios;
+
 
     void jugarPalabra(Palabra palabra);
 
